@@ -1,6 +1,6 @@
 {
 	"name": "@5nkr/webcore",
-	"version": "1.0.2",
+	"version": "1.0.3",
 	"description": "Utilities, resources & GIFs focused on replicating and accessing the weird elements of early 2000s internet",
 	"license": "MIT",
 	"type": "module",
