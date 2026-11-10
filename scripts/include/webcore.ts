@@ -1,5 +1,5 @@
 import GifIndexJson from './gif-index.json';
-import GifIndexB64Json from './gif-index.b64.json';
+import EncodedGifIndexJson from './gif-index.b64.json';
 
 type WebcoreGifHandle =
     'hiwave'
@@ -306,7 +306,7 @@ class WebcoreGifLookupService {
 
     constructor() {
         this.access = JSON.parse(JSON.stringify(GifIndexJson)) as WebcoreGifAccess;
-        this.base64Access = JSON.parse(JSON.stringify(GifIndexB64Json)) as WebcoreB64GifAccess;
+        this.base64Access = JSON.parse(JSON.stringify(EncodedGifIndexJson)) as WebcoreB64GifAccess;
     }
 
     public metadata(name: WebcoreGifHandle): WebcoreGifEntry | undefined {
@@ -396,4 +396,7 @@ class WebcoreError extends Error {
     }
 }
 
-export { Webcore, WebcoreGifHandle, WebcoreB64GifAccess, WebcoreGifAccess, WebcoreGifEntry };
+const RawGifs = GifIndexJson as Array<WebcoreGifEntry>;
+const RawEncodedGifs = EncodedGifIndexJson as Record<WebcoreGifHandle, string>;
+
+export { Webcore, WebcoreGifHandle, WebcoreB64GifAccess, WebcoreGifAccess, WebcoreGifEntry, RawGifs, RawEncodedGifs };

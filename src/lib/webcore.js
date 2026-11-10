@@ -1,5 +1,5 @@
 import GifIndexJson from './gif-index.json';
-import GifIndexB64Json from './gif-index.b64.json';
+import EncodedGifIndexJson from './gif-index.b64.json';
 class WebcoreGifLookupService {
     static KEY = Symbol.for('@5nkr/webcore::gif_lookup_service');
     static getInstance() {
@@ -10,7 +10,7 @@ class WebcoreGifLookupService {
     base64Access;
     constructor() {
         this.access = JSON.parse(JSON.stringify(GifIndexJson));
-        this.base64Access = JSON.parse(JSON.stringify(GifIndexB64Json));
+        this.base64Access = JSON.parse(JSON.stringify(EncodedGifIndexJson));
     }
     metadata(name) {
         return this.db(name);
@@ -78,5 +78,7 @@ class WebcoreError extends Error {
         super(WebcoreError.fmt(message, args));
     }
 }
-export { Webcore };
+const RawGifs = GifIndexJson;
+const RawEncodedGifs = EncodedGifIndexJson;
+export { Webcore, RawGifs, RawEncodedGifs };
 //# sourceMappingURL=webcore.js.map

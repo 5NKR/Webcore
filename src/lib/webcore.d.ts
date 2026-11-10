@@ -303,11 +303,15 @@ declare class WebcoreGifLookupService {
 declare class Webcore {
     static GIFS: WebcoreGifLookupService;
 }
+declare const RawGifs: Array<WebcoreGifEntry>;
+declare const RawEncodedGifs: Record<WebcoreGifHandle, string>;
 export {
     Webcore,
     WebcoreGifHandle,
     WebcoreB64GifAccess,
     WebcoreGifAccess,
     WebcoreGifEntry,
+    RawGifs,
+    RawEncodedGifs,
 };
 //# sourceMappingURL=webcore.d.ts.map
