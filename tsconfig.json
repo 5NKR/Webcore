@@ -1,37 +1,19 @@
 {
-	"compilerOptions": {
-		"target": "es2022",
-		"module": "preserve",
-
-		"types": [ "node" ],
-		"lib": [ "es2022", "dom" ],
-
-		"allowArbitraryExtensions": true,
-		"skipLibCheck": true,
-		"moduleResolution": "bundler",
-		"verbatimModuleSyntax": false,
-		"moduleDetection": "force",
-		"noUnusedLocals": false,
-		"noUnusedParameters": false,
-		"erasableSyntaxOnly": false,
-		"noFallthroughCasesInSwitch": true,
-		"allowSyntheticDefaultImports": true,
-
-		"rootDir": "./scripts/include",
-		"outDir": "./src/lib",
-		"strict": true,
-
-		"sourceMap": true,
-		"declaration": true,
-		"declarationMap": true,
-
-		"noUncheckedIndexedAccess": true,
-		"noUncheckedSideEffectImports": true,
-		"exactOptionalPropertyTypes": true,
-		"pretty": true
-	},
-	"include": [
-		"scripts/include",
-//		"test"
-	]
+    "compilerOptions": {
+        "strict": true,
+        "target": "es2022",
+        "module": "preserve",
+        "moduleResolution": "bundler",
+        "moduleDetection": "force",
+        "types": ["node"],
+        "lib": ["es2022", "dom"],
+        "rootDir": "./src",
+        "outDir": "./lib",
+        "declaration": true,
+        "declarationDir": "./lib/types",
+        "emitDeclarationOnly": false,
+        "noEmit": false,
+        "pretty": true
+    },
+    "include": ["src", "src/build"]
 }
